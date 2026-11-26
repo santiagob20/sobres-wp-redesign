@@ -11,8 +11,12 @@ export function withBasePath(path: string) {
 }
 
 function canonicalPath(path: string) {
-  if (path === "/") return "/";
+  if (path === "/" || path === "") return "/";
   return path.endsWith("/") ? path : `${path}/`;
+}
+
+function pageUrl(path: string) {
+  return `${siteUrl}${canonicalPath(path)}`;
 }
 
 export const siteDescription =
@@ -63,7 +67,7 @@ export function businessJsonLd() {
     "@id": `${siteUrl}/#negocio`,
     name: company.name,
     legalName: company.legalName,
-    url: siteUrl,
+    url: pageUrl("/"),
     image: `${siteUrl}/assets/logo-sobrypal.png`,
     telephone: `+${company.phoneE164}`,
     description: siteDescription,
@@ -93,7 +97,7 @@ export function businessJsonLd() {
           "@type": "Product",
           name: product.name,
           description: product.summary,
-          url: `${siteUrl}/productos/${product.slug}`,
+          url: pageUrl(`/productos/${product.slug}`),
         },
       })),
     },
@@ -106,15 +110,15 @@ export function productJsonLd(product: {
   name: string;
   summary: string;
 }) {
-  const url = `${siteUrl}/productos/${product.slug}`;
+  const url = pageUrl(`/productos/${product.slug}`);
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Inicio", item: siteUrl },
-          { "@type": "ListItem", position: 2, name: "Productos", item: `${siteUrl}/productos` },
+          { "@type": "ListItem", position: 1, name: "Inicio", item: pageUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Productos", item: pageUrl("/productos") },
           { "@type": "ListItem", position: 3, name: product.name, item: url },
         ],
       },

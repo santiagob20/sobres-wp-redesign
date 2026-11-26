@@ -1,0 +1,25 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/imprimir-sobres-personalizados",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/imprimir-sobres-personalizados/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/proveedor-de-sobres-para-empresas-y-uso-comercial",
+      "destination": "/productos/sobres-para-diezmo/",
+      "permanent": true
+    },
+    {
+      "source": "/proveedor-de-sobres-para-empresas-y-uso-comercial/",
+      "destination": "/productos/sobres-para-diezmo/",
+      "permanent": true
+    }
+  ]
+}
