@@ -7,7 +7,7 @@ import { products, quoteWhatsapp, sizes } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Catálogo de sobres de papel",
   description:
-    "Catálogo de sobres de papel fabricados en Bogotá: diezmo, colores, eventos, correspondencia, e-commerce y centros médicos. Medidas básicas y formatos a pedido, con entrega en Colombia.",
+    "Catálogo de sobres de papel fabricados en Bogotá: diezmo, colores, especiales, eventos, correspondencia, e-commerce y centros médicos. Medidas básicas y formatos a pedido, con entrega en Colombia.",
   path: "/productos",
 });
 
@@ -26,6 +26,7 @@ export default function ProductsPage() {
               <ProductMedia
                 art={product.art}
                 image={product.image}
+                images={product.images}
                 imageAlt={product.imageAlt}
                 label={product.name}
                 href={`/productos/${product.slug}`}

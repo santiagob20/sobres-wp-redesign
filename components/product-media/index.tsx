@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import type { PointerEvent as ReactPointerEvent } from "react";
+import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { ProductArt } from "@/components/product-art";
 import type { ArtKind } from "@/lib/site";
 
@@ -12,6 +12,7 @@ const mediaFooter = "flex h-9 shrink-0 items-center justify-center bg-[#f1f1f1]"
 export function ProductMedia({
   art,
   image,
+  images,
   imageAlt,
   label,
   href,
@@ -20,17 +21,20 @@ export function ProductMedia({
 }: {
   art: ArtKind;
   image?: string;
+  images?: { src: string; alt: string }[];
   imageAlt?: string;
   label: string;
-  href: string;
+  href?: string;
   className: string;
   zoomOnHover?: boolean;
 }) {
-  if (!image) {
+  const photos = images?.length ? images : image ? [{ src: image, alt: imageAlt ?? label }] : [];
+
+  if (photos.length === 0) {
     return (
       <div className="flex flex-col">
         <Link
-          href={href}
+          href={href ?? "/productos"}
           className={`group block overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${className}`}
         >
           <div className={zoomOnHover ? "h-full transition duration-300 group-hover:scale-[1.03]" : "h-full"}>
@@ -45,8 +49,8 @@ export function ProductMedia({
   return (
     <ProductCarousel
       art={art}
-      image={image}
-      imageAlt={imageAlt ?? label}
+      photos={photos}
+      includeArt
       label={label}
       href={href}
       className={className}
@@ -56,20 +60,20 @@ export function ProductMedia({
 
 function ProductCarousel({
   art,
-  image,
-  imageAlt,
+  photos,
+  includeArt,
   label,
   href,
   className,
 }: {
   art: ArtKind;
-  image: string;
-  imageAlt: string;
+  photos: { src: string; alt: string }[];
+  includeArt: boolean;
   label: string;
-  href: string;
+  href?: string;
   className: string;
 }) {
-  const slides = 2;
+  const slides = photos.length + (includeArt ? 1 : 0);
   const [index, setIndex] = useState(0);
   const [offset, setOffset] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -151,10 +155,7 @@ function ProductCarousel({
           suppressClick.current = false;
         }}
       >
-        <Link
-          href={href}
-          className="absolute inset-0 block overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-        >
+        <SlideFrame href={href}>
           <div
             className="flex h-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-reduce:transition-none"
             style={{
@@ -162,22 +163,33 @@ function ProductCarousel({
               ...(dragging ? { transition: "none" } : {}),
             }}
           >
-            <div className="h-full w-full shrink-0" aria-hidden={index !== 0}>
-              <ProductArt kind={art} />
-            </div>
-            <div className="flex h-full w-full shrink-0 items-center bg-white" aria-hidden={index !== 1}>
-              <img src={image} alt={imageAlt} draggable={false} className="h-full w-full object-contain" />
-            </div>
+            {includeArt ? (
+              <div className="h-full w-full shrink-0" aria-hidden={index !== 0}>
+                <ProductArt kind={art} />
+              </div>
+            ) : null}
+            {photos.map((photo, photoIndex) => {
+              const slideIndex = photoIndex + (includeArt ? 1 : 0);
+              return (
+                <div
+                  key={photo.src}
+                  className="flex h-full w-full shrink-0 items-center bg-white"
+                  aria-hidden={index !== slideIndex}
+                >
+                  <img src={photo.src} alt={photo.alt} draggable={false} className="h-full w-full object-contain" />
+                </div>
+              );
+            })}
           </div>
-        </Link>
+        </SlideFrame>
       </div>
       <div className={mediaFooter}>
         <div className="flex items-center rounded-full bg-white px-1">
-          {[0, 1].map((dot) => (
+          {Array.from({ length: slides }, (_, dot) => (
             <button
               key={dot}
               type="button"
-              aria-label={dot === 0 ? `Ver ilustración de ${label}` : `Ver foto de ${label}`}
+              aria-label={slideLabel(label, dot, includeArt, slides)}
               aria-current={index === dot ? "true" : undefined}
               className="grid h-6 w-6 place-items-center"
               onClick={(event) => {
@@ -193,4 +205,22 @@ function ProductCarousel({
       </div>
     </div>
   );
+}
+
+function SlideFrame({ href, children }: { href?: string; children: ReactNode }) {
+  const className =
+    "absolute inset-0 block overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand";
+  if (!href) return <div className={className}>{children}</div>;
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
+
+function slideLabel(label: string, dot: number, includeArt: boolean, slides: number) {
+  if (includeArt && dot === 0) return `Ver ilustración de ${label}`;
+  if (includeArt && slides === 2) return `Ver foto de ${label}`;
+  const photo = includeArt ? dot : dot + 1;
+  return `Ver foto ${photo} de ${label}`;
 }

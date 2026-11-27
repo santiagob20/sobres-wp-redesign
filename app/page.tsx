@@ -39,6 +39,7 @@ export default function HomePage() {
                 <ProductMedia
                   art={product.art}
                   image={product.image}
+                  images={product.images}
                   imageAlt={product.imageAlt}
                   label={product.homeLabel}
                   href={`/productos/${product.slug}`}

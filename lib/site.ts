@@ -5,6 +5,9 @@ import muestraColores from "@/assets/muestra-colores.jpg";
 import muestraEmpaque from "@/assets/muestra-empaque.jpg";
 import muestraForros from "@/assets/muestra-forros.jpg";
 import muestraImpresion from "@/assets/muestra-impresion.jpg";
+import especialesPar from "@/assets/sobres-especiales-par.jpg";
+import especialesFrente from "@/assets/sobres-especiales-frente.jpg";
+import especialesAbierto from "@/assets/sobres-especiales-abierto.jpg";
 import productosPersonalizados from "@/assets/productos-personalizados.jpg";
 import velocidadEntrega from "@/assets/velocidad-entrega.jpg";
 
@@ -42,7 +45,8 @@ export type ArtKind =
   | "medico"
   | "manila"
   | "eco"
-  | "burbuja";
+  | "burbuja"
+  | "especiales";
 
 export type Product = {
   slug: string;
@@ -56,6 +60,7 @@ export type Product = {
   uses: string[];
   image?: string;
   imageAlt?: string;
+  images?: { src: string; alt: string }[];
 };
 
 export const products: Product[] = [
@@ -119,6 +124,35 @@ export const products: Product[] = [
       "Armado automatizado de sobres con ventanilla y línea rehumectable en la solapa. Servicio de pegue automatizado de sobres.",
     ],
     uses: ["Oficinas", "Facturación", "Archivo"],
+  },
+  {
+    slug: "sobres-especiales",
+    name: "Sobres especiales",
+    homeLabel: "Sobres especiales",
+    featured: true,
+    art: "especiales",
+    summary:
+      "Finos papeles importados o cartulinas, con estampado o impresión, al tamaño que necesitas.",
+    paragraphs: [
+      "Fabricamos sobres especiales en finos papeles importados o en cartulinas. Pueden ir estampados o impresos, siempre en la medida de tu necesidad.",
+    ],
+    uses: ["Papeles importados", "Cartulinas", "Estampado e impresión"],
+    image: especialesPar.src,
+    imageAlt: "Dos sobres negros impresos en dorado, uno con datos de contacto y otro con el logo",
+    images: [
+      {
+        src: especialesPar.src,
+        alt: "Dos sobres negros impresos en dorado, uno con datos de contacto y otro con el logo",
+      },
+      {
+        src: especialesFrente.src,
+        alt: "Sobre negro con impresión dorada del logo en el frente",
+      },
+      {
+        src: especialesAbierto.src,
+        alt: "Sobre negro abierto con logo dorado y datos de contacto",
+      },
+    ],
   },
   {
     slug: "sobres-para-ecommerce",

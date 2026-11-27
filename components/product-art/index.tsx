@@ -15,6 +15,18 @@ function Sheet({
   );
 }
 
+function Rose({ cx, cy }: { cx: number; cy: number }) {
+  return (
+    <g>
+      <circle cx={cx - 6} cy={cy} r="5.5" fill="#b13d55" />
+      <circle cx={cx + 6} cy={cy} r="5.5" fill="#b13d55" />
+      <circle cx={cx} cy={cy - 6} r="5.5" fill="#9a3048" />
+      <circle cx={cx} cy={cy + 5} r="5.5" fill="#9a3048" />
+      <circle cx={cx} cy={cy} r="3" fill="#f4e2b8" />
+    </g>
+  );
+}
+
 function Envelope({
   x,
   y,
@@ -113,6 +125,24 @@ export function ProductArt({ kind }: { kind: ArtKind }) {
           d="M196 168c18-22 18-40 6-48-16 2-28 18-30 36 14 2 20 8 24 12z"
           fill="#3d7a45"
         />
+      </Sheet>
+    );
+  }
+
+  if (kind === "especiales") {
+    return (
+      <Sheet tint="#f8eef1">
+        <defs>
+          <clipPath id="especiales-body">
+            <rect x="90" y="148" width="188" height="62" />
+          </clipPath>
+        </defs>
+        <Envelope x={78} y={62} w={212} h={152} paper="#f6c9d2" flap="#e7a3b2" />
+        <g clipPath="url(#especiales-body)">
+          <Rose cx={132} cy={176} />
+          <Rose cx={184} cy={188} />
+          <Rose cx={236} cy={172} />
+        </g>
       </Sheet>
     );
   }

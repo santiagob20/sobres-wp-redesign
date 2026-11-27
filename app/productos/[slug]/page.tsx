@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { ProductArt } from "@/components/product-art";
+import { ProductMedia } from "@/components/product-media";
 import { WhatsappButton } from "@/components/whatsapp-button";
 import { pageMetadata, productJsonLd } from "@/lib/seo";
 import { getProduct, products } from "@/lib/site";
@@ -45,8 +46,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <section className="bg-white py-14">
         <div className="mx-auto grid max-w-[1280px] items-start gap-10 px-6 md:grid-cols-[0.9fr_1.1fr] md:px-14">
           <div>
-            <div className={product.image ? "bg-white" : "overflow-hidden bg-[#f1f1f1]"}>
-              {product.image ? (
+            <div className={product.image || product.images?.length ? "bg-white" : "overflow-hidden bg-[#f1f1f1]"}>
+              {product.images?.length ? (
+                <ProductMedia
+                  art={product.art}
+                  images={product.images}
+                  label={product.name}
+                  className="aspect-[368/285]"
+                />
+              ) : product.image ? (
                 <img src={product.image} alt={product.imageAlt ?? product.name} className="w-full" />
               ) : (
                 <ProductArt kind={product.art} />
