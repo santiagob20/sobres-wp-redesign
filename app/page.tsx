@@ -45,6 +45,7 @@ export default function HomePage() {
                   href={`/productos/${product.slug}`}
                   className="aspect-[368/285]"
                   zoomOnHover
+                  videoCount={product.videos?.length}
                 />
                 <Link
                   href={`/productos/${product.slug}`}

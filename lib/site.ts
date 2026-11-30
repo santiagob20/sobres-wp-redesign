@@ -48,6 +48,12 @@ export type ArtKind =
   | "burbuja"
   | "especiales";
 
+export type VideoItem = {
+  src: string;
+  poster?: string;
+  title: string;
+};
+
 export type Product = {
   slug: string;
   name: string;
@@ -61,7 +67,26 @@ export type Product = {
   image?: string;
   imageAlt?: string;
   images?: { src: string; alt: string }[];
+  videos?: VideoItem[];
 };
+
+export const workshopVideos: VideoItem[] = [
+  {
+    src: "/videos/taller/taller-1.mp4",
+    poster: "/videos/taller/taller-1-poster.jpg",
+    title: "Taller SOBRYPAL: producción automatizada de sobres 1",
+  },
+  {
+    src: "/videos/taller/taller-2.mp4",
+    poster: "/videos/taller/taller-2-poster.jpg",
+    title: "Taller SOBRYPAL: producción automatizada de sobres 2",
+  },
+  {
+    src: "/videos/taller/taller-3.mp4",
+    poster: "/videos/taller/taller-3-poster.jpg",
+    title: "Taller SOBRYPAL: producción automatizada de sobres 3",
+  },
+];
 
 export const products: Product[] = [
   {
@@ -77,6 +102,18 @@ export const products: Product[] = [
     uses: ["Iglesias", "Retiros y eventos", "Ofrendas especiales"],
     image: muestraImpresion.src,
     imageAlt: "Sobres impresos a color para ofrendas, campañas y aniversarios",
+    videos: [
+      {
+        src: "/videos/sobres-para-diezmo/diezmo-1.mp4",
+        poster: "/videos/sobres-para-diezmo/diezmo-1-poster.jpg",
+        title: "Sobres para diezmo: detalle de impresión y acabados",
+      },
+      {
+        src: "/videos/sobres-para-diezmo/diezmo-2.mp4",
+        poster: "/videos/sobres-para-diezmo/diezmo-2-poster.jpg",
+        title: "Sobres para diezmo: formatos y presentación",
+      },
+    ],
   },
   {
     slug: "sobres-de-colores",
@@ -124,6 +161,38 @@ export const products: Product[] = [
       "Armado automatizado de sobres con ventanilla y línea rehumectable en la solapa. Servicio de pegue automatizado de sobres.",
     ],
     uses: ["Oficinas", "Facturación", "Archivo"],
+    videos: [
+      {
+        src: "/videos/sobres-para-correspondencia/correspondencia-1.mp4",
+        poster: "/videos/sobres-para-correspondencia/correspondencia-1-poster.jpg",
+        title: "Sobres para correspondencia: muestra 1",
+      },
+      {
+        src: "/videos/sobres-para-correspondencia/correspondencia-2.mp4",
+        poster: "/videos/sobres-para-correspondencia/correspondencia-2-poster.jpg",
+        title: "Sobres para correspondencia: muestra 2",
+      },
+      {
+        src: "/videos/sobres-para-correspondencia/correspondencia-3.mp4",
+        poster: "/videos/sobres-para-correspondencia/correspondencia-3-poster.jpg",
+        title: "Sobres para correspondencia: muestra 3",
+      },
+      {
+        src: "/videos/sobres-para-correspondencia/correspondencia-4.mp4",
+        poster: "/videos/sobres-para-correspondencia/correspondencia-4-poster.jpg",
+        title: "Sobres para correspondencia: muestra 4",
+      },
+      {
+        src: "/videos/sobres-para-correspondencia/correspondencia-5.mp4",
+        poster: "/videos/sobres-para-correspondencia/correspondencia-5-poster.jpg",
+        title: "Sobres para correspondencia: muestra 5",
+      },
+      {
+        src: "/videos/sobres-para-correspondencia/correspondencia-6.mp4",
+        poster: "/videos/sobres-para-correspondencia/correspondencia-6-poster.jpg",
+        title: "Sobres para correspondencia: muestra 6",
+      },
+    ],
   },
   {
     slug: "sobres-especiales",

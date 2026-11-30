@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { ProductArt } from "@/components/product-art";
 import { ProductMedia } from "@/components/product-media";
+import { VideoGallery } from "@/components/video-gallery";
 import { WhatsappButton } from "@/components/whatsapp-button";
 import { pageMetadata, productJsonLd } from "@/lib/seo";
 import { getProduct, products } from "@/lib/site";
@@ -83,6 +84,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
+      <VideoGallery id="videos" title="Míralos en detalle" videos={product.videos ?? []} />
       <section className="bg-white py-12">
         <div className="mx-auto max-w-[1280px] px-6 md:px-14">
           <h2 className="text-2xl font-bold">Otras líneas</h2>

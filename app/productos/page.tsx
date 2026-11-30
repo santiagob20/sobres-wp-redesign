@@ -31,6 +31,7 @@ export default function ProductsPage() {
                 label={product.name}
                 href={`/productos/${product.slug}`}
                 className="aspect-[368/240] bg-[#f1f1f1]"
+                videoCount={product.videos?.length}
               />
               <Link
                 href={`/productos/${product.slug}`}

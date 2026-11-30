@@ -1,6 +1,7 @@
 import { PageHero } from "@/components/page-hero";
+import { VideoGallery } from "@/components/video-gallery";
 import { pageMetadata } from "@/lib/seo";
-import { quoteWhatsapp, reasons } from "@/lib/site";
+import { quoteWhatsapp, reasons, workshopVideos } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Fabricación de sobres",
@@ -48,6 +49,14 @@ export default function ServicesPage() {
           ))}
         </ol>
       </section>
+      <VideoGallery
+        id="taller"
+        title="Así trabaja nuestro taller"
+        description="Producción automatizada, troquelado e impresión en nuestro taller de Bogotá."
+        videos={workshopVideos}
+        muted={false}
+        className="border-t border-[#e4e4e4] bg-white py-16"
+      />
       <section className="bg-[#f7f7f7] py-16">
         <div className="mx-auto max-w-[1280px] px-6 md:px-14">
           <h2 className="text-3xl font-bold md:text-4xl">

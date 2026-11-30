@@ -18,6 +18,7 @@ export function ProductMedia({
   href,
   className,
   zoomOnHover = false,
+  videoCount = 0,
 }: {
   art: ArtKind;
   image?: string;
@@ -27,8 +28,21 @@ export function ProductMedia({
   href?: string;
   className: string;
   zoomOnHover?: boolean;
+  videoCount?: number;
 }) {
   const photos = images?.length ? images : image ? [{ src: image, alt: imageAlt ?? label }] : [];
+  const badge =
+    videoCount > 0 && href ? (
+      <Link
+        href={`${href}#videos`}
+        className="inline-flex h-6 items-center gap-1 rounded-full bg-white px-2.5 text-[11px] font-semibold text-brand transition hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      >
+        <svg viewBox="0 0 12 12" aria-hidden="true" className="h-2.5 w-2.5 fill-current">
+          <path d="M2.5 1.75v8.5L10 6 2.5 1.75Z" />
+        </svg>
+        <span>{videoCount === 1 ? "1 video" : `${videoCount} videos`}</span>
+      </Link>
+    ) : null;
 
   if (photos.length === 0) {
     return (
@@ -41,7 +55,9 @@ export function ProductMedia({
             <ProductArt kind={art} />
           </div>
         </Link>
-        <div className={mediaFooter} aria-hidden="true" />
+        <div className={mediaFooter} aria-hidden={!badge}>
+          {badge}
+        </div>
       </div>
     );
   }
@@ -54,6 +70,7 @@ export function ProductMedia({
       label={label}
       href={href}
       className={className}
+      badge={badge}
     />
   );
 }
@@ -65,6 +82,7 @@ function ProductCarousel({
   label,
   href,
   className,
+  badge,
 }: {
   art: ArtKind;
   photos: { src: string; alt: string }[];
@@ -72,6 +90,7 @@ function ProductCarousel({
   label: string;
   href?: string;
   className: string;
+  badge?: ReactNode;
 }) {
   const slides = photos.length + (includeArt ? 1 : 0);
   const [index, setIndex] = useState(0);
@@ -183,7 +202,7 @@ function ProductCarousel({
           </div>
         </SlideFrame>
       </div>
-      <div className={mediaFooter}>
+      <div className={`${mediaFooter} gap-2`}>
         <div className="flex items-center rounded-full bg-white px-1">
           {Array.from({ length: slides }, (_, dot) => (
             <button
@@ -202,6 +221,7 @@ function ProductCarousel({
             </button>
           ))}
         </div>
+        {badge}
       </div>
     </div>
   );
